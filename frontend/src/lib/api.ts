@@ -6,6 +6,12 @@ export type CobwebResult = {r:number;x0:number;steps:number;curve:Pt[];diagonal:
 export type BifurcationResult = {r_min:number;r_max:number;total_points:number;r_values:number[];x_values:number[];interpretation:string};
 export type FixedPoint = {x:number;multiplier:number;classification:string;note:string|null};
 export type Cycle2 = {exists:boolean;points:number[];multiplier:number|null;classification:string};
+export type ValidationSummary = {
+  thresholds: {period_losing_stability:number;r:number;method:string;residual:number}[];
+  regimes: {r:number;predicted_period:number;observed_period:number|null;matched:boolean;multiplier:number|null;max_return_difference:number|null;status:string}[];
+  all_regimes_match:boolean;
+  transient:number;tolerance:number;interpretation:string;
+};
 export type Detection = {period:number|null;[key:string]:unknown};
 export type PrecisionResult = {first_threshold_crossing:number|null;samples:{step:number;float32:number;float64:number;absolute_difference:number}[]};
 export type TransientResult = {period:number;measurements:{transient:number;max_return_error:number;mean_return_error:number}[]};
@@ -17,6 +23,7 @@ async function request<T>(path:string, options?:RequestInit):Promise<T>{
 const post = <T>(path:string, data:unknown, signal?:AbortSignal) => request<T>(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal});
 export const api={
   health:()=>request<{status:string}>('/health'),
+  validation:(signal?:AbortSignal)=>request<ValidationSummary>('/research/validation',{signal}),
   fixed:(r:number,signal?:AbortSignal)=>request<{r:number;fixed_points:FixedPoint[]}>(`/fixed-points?r=${r}`,{signal}),
   period2:(r:number,signal?:AbortSignal)=>request<Cycle2>(`/period-2?r=${r}`,{signal}),
   detect:(r:number,signal?:AbortSignal)=>request<Detection>(`/period-detection?r=${r}&transient=3000`,{signal}),

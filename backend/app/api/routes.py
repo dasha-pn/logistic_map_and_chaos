@@ -6,6 +6,7 @@ from ..math.cycles import period_two_cycle, period_doubling_threshold, detect_at
 from ..math.bifurcation import bifurcation_data
 from ..math.cobweb import cobweb_explorer
 from ..math.accuracy import transient_convergence, precision_divergence
+from ..math.experiments import validation_summary
 
 router = APIRouter(prefix='/api/v1', tags=['Logistic Map - Part I'])
 
@@ -74,3 +75,11 @@ def get_precision_accuracy(params: PrecisionAccuracyParameters):
         return precision_divergence(**params.model_dump())
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+@router.get('/research/validation')
+def get_validation_summary(
+    transient: int = Query(default=10000, ge=100, le=100000),
+    tolerance: float = Query(default=1e-8, gt=0, le=1e-3, allow_inf_nan=False),
+):
+    """A reproducible theory-vs-numerics report for selected period-doubling windows."""
+    return validation_summary(transient=transient, tolerance=tolerance)

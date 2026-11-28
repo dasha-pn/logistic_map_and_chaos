@@ -1,0 +1,6 @@
+r,predicted_period,observed_period,matched,multiplier,max_return_difference,status
+2.5,1,1,True,-0.5000000000000004,1.1102230246251565e-16,detected
+3.2,2,2,True,0.15999999999999773,0.0,detected
+3.5,4,4,True,-0.0304999759736618,0.0,detected
+3.55,8,8,True,0.44971659230489375,0.0,detected
+3.566,16,16,True,0.3036467932645093,0.0,detected

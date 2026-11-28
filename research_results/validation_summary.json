@@ -1,0 +1,85 @@
+{
+  "thresholds": [
+    {
+      "period_losing_stability": 1,
+      "r": 3.0,
+      "method": "analytic",
+      "residual": 0.0
+    },
+    {
+      "period_losing_stability": 2,
+      "r": 3.449489742783178,
+      "method": "analytic",
+      "residual": 0.0
+    },
+    {
+      "period_losing_stability": 4,
+      "r": 3.5440903595519226,
+      "method": "numerical",
+      "residual": 8.881784197001252e-16
+    },
+    {
+      "period_losing_stability": 8,
+      "r": 3.564407266095431,
+      "method": "numerical",
+      "residual": 6.061817714453355e-14
+    },
+    {
+      "period_losing_stability": 16,
+      "r": 3.5687594195438246,
+      "method": "numerical",
+      "residual": 5.325739849126876e-13
+    }
+  ],
+  "regimes": [
+    {
+      "r": 2.5,
+      "predicted_period": 1,
+      "observed_period": 1,
+      "matched": true,
+      "multiplier": -0.5000000000000004,
+      "max_return_difference": 1.1102230246251565e-16,
+      "status": "detected"
+    },
+    {
+      "r": 3.2,
+      "predicted_period": 2,
+      "observed_period": 2,
+      "matched": true,
+      "multiplier": 0.15999999999999773,
+      "max_return_difference": 0.0,
+      "status": "detected"
+    },
+    {
+      "r": 3.5,
+      "predicted_period": 4,
+      "observed_period": 4,
+      "matched": true,
+      "multiplier": -0.0304999759736618,
+      "max_return_difference": 0.0,
+      "status": "detected"
+    },
+    {
+      "r": 3.55,
+      "predicted_period": 8,
+      "observed_period": 8,
+      "matched": true,
+      "multiplier": 0.44971659230489375,
+      "max_return_difference": 0.0,
+      "status": "detected"
+    },
+    {
+      "r": 3.566,
+      "predicted_period": 16,
+      "observed_period": 16,
+      "matched": true,
+      "multiplier": 0.3036467932645093,
+      "max_return_difference": 0.0,
+      "status": "detected"
+    }
+  ],
+  "all_regimes_match": true,
+  "transient": 10000,
+  "tolerance": 1e-08,
+  "interpretation": "Finite-precision consistency checks for selected attracting windows. Not a proof of chaos or of the existence of higher cycles."
+}

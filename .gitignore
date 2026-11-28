@@ -3,3 +3,12 @@ backend/app/api/__pycache__/
 backend/app/math/__pycache__/
 backend/app/__pycache__/
 .run/
+backend/.venv/
+backend/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
