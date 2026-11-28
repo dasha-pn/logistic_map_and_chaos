@@ -2,7 +2,7 @@
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from .core import fixed_points, trajectory, cobweb
+from .core import fixed_points, trajectory, cobweb, period_two_cycle
 
 app = FastAPI(title='Logistic Map — Stability & Bifurcations API', version='0.1.0')
 
@@ -38,3 +38,9 @@ def get_trajectory(params: Parameters):
 def get_cobweb(params: Parameters):
     return {'r': params.r, 'x0': params.x0, 'steps': params.steps,
             'segments': cobweb(params.r, params.x0, params.steps)}
+
+
+@app.get('/api/v1/period-2')
+def get_period_two(r: float = Query(ge=0, le=4, allow_inf_nan=False)):
+    """Return the analytically derived period-2 orbit and its multiplier."""
+    return period_two_cycle(r)

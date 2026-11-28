@@ -69,3 +69,42 @@ def cobweb(r: float, x0: float, steps: int) -> list[dict]:
         segments.append({'x1': x, 'y1': x, 'x2': x, 'y2': y})
         segments.append({'x1': x, 'y1': y, 'x2': y, 'y2': y})
     return segments
+
+
+def period_two_cycle(r: float) -> dict:
+    """Analytical prime period-2 cycle on [0, 1] for 3 < r <= 4.
+
+    At r=3 the two algebraic roots coalesce into the fixed point 2/3,
+    so it is not a genuine 2-cycle. A negative multiplier means its
+    two-step return map reverses small deviations.
+    """
+    from math import sqrt
+
+    validate_r(r)
+    threshold = 1 + sqrt(6)
+    if r <= 3:
+        return {
+            'r': r, 'exists': False, 'points': [], 'multiplier': None,
+            'classification': 'does_not_exist',
+            'stability_threshold': threshold,
+            'note': 'At r=3 the two solutions merge at the fixed point 2/3.'
+            if r == 3 else None,
+        }
+    discriminant = (r - 3) * (r + 1)
+    x_minus = (r + 1 - sqrt(discriminant)) / (2 * r)
+    x_plus = (r + 1 + sqrt(discriminant)) / (2 * r)
+    # f'(x_minus) * f'(x_plus) = 4 + 2*r - r*r.
+    multiplier = 4 + 2 * r - r * r
+    if r < threshold:
+        classification = 'attracting'
+    elif r > threshold:
+        classification = 'repelling'
+    else:
+        classification = 'nonhyperbolic'  # equality: linear test inconclusive
+    return {
+        'r': r, 'exists': True, 'points': [x_minus, x_plus],
+        'multiplier': multiplier, 'classification': classification,
+        'stability_threshold': threshold,
+        'note': ('At the threshold |multiplier|=1; the linear criterion alone '
+                 'does not determine nonlinear stability.') if r == threshold else None,
+    }
