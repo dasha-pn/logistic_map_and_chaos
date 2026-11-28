@@ -97,3 +97,54 @@ def test_period_two_api():
     assert data['classification'] == 'attracting'
     assert len(data['points']) == 2
     assert client.get('/api/v1/period-2?r=4.5').status_code == 422
+
+# Step 4: numerical period-doubling cascade
+from app.core import (iterate_with_multiplier, period_multiplier,
+                      detect_attracting_period, period_doubling_threshold)
+
+def test_chain_rule_multiplier():
+    x, r = .24, 3.5
+    y, multiplier = iterate_with_multiplier(x, r, 4)
+    h = 1e-7
+    finite_difference = (iterate_with_multiplier(x+h, r, 4)[0] -
+                         iterate_with_multiplier(x-h, r, 4)[0])/(2*h)
+    assert multiplier == pytest.approx(finite_difference, abs=2e-7)
+    assert y == pytest.approx(trajectory(r, x, 4)[-1])
+
+@pytest.mark.parametrize('r, expected', [(2.5, 1), (3.2, 2), (3.5, 4),
+                                         (3.55, 8), (3.566, 16)])
+def test_detect_stable_periods(r, expected):
+    result = detect_attracting_period(r)
+    assert result['status'] == 'detected'
+    assert result['period'] == expected
+    assert abs(result['multiplier']) < 1
+
+
+def test_period_detector_does_not_claim_chaos():
+    result = detect_attracting_period(3.9)
+    assert result['status'] == 'undetermined'
+    assert result['period'] is None
+
+
+@pytest.mark.parametrize('p, expected', [(4, 3.54409035955), (8, 3.5644072661),
+                                         (16, 3.5687594195)])
+def test_numerical_bifurcations(p, expected):
+    result = period_doubling_threshold(p)
+    assert result['r'] == pytest.approx(expected, abs=2e-8)
+    assert result['residual'] < 1e-8
+    assert result['multiplier'] == pytest.approx(-1, abs=1e-8)
+    points = result['points']
+    assert len(points) == p
+    assert len(set(round(v, 7) for v in points)) == p
+    assert period_multiplier(points, result['r']) == pytest.approx(-1, abs=1e-8)
+
+
+def test_period_api():
+    response = client.get('/api/v1/period-doubling?period=8')
+    assert response.status_code == 200
+    assert response.json()['period'] == 8
+    assert client.get('/api/v1/period-doubling?period=6').status_code == 422
+    response = client.get('/api/v1/period-detection?r=3.5')
+    assert response.status_code == 200
+    assert response.json()['period'] == 4
+    assert client.get('/api/v1/period-detection?r=3.5&max_period=7').status_code == 422

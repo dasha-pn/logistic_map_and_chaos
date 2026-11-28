@@ -2,7 +2,8 @@
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from .core import fixed_points, trajectory, cobweb, period_two_cycle
+from .core import (fixed_points, trajectory, cobweb, period_two_cycle,
+                   detect_attracting_period, period_doubling_threshold)
 
 app = FastAPI(title='Logistic Map — Stability & Bifurcations API', version='0.1.0')
 
@@ -44,3 +45,26 @@ def get_cobweb(params: Parameters):
 def get_period_two(r: float = Query(ge=0, le=4, allow_inf_nan=False)):
     """Return the analytically derived period-2 orbit and its multiplier."""
     return period_two_cycle(r)
+
+
+@app.get('/api/v1/period-doubling')
+def get_period_doubling(period: int = Query(ge=4, le=16)):
+    """Estimate bifurcation parameter for p=4, 8 or 16."""
+    from fastapi import HTTPException
+    if period not in (4, 8, 16):
+        raise HTTPException(status_code=422, detail='period must be 4, 8 or 16')
+    return period_doubling_threshold(period)
+
+
+@app.get('/api/v1/period-detection')
+def get_period_detection(
+    r: float = Query(ge=0, le=4, allow_inf_nan=False),
+    x0: float = Query(default=0.271828, ge=0, le=1, allow_inf_nan=False),
+    transient: int = Query(default=3000, ge=0, le=100_000),
+    max_period: int = Query(default=32, ge=1, le=256),
+    tolerance: float = Query(default=1e-8, gt=0, le=1e-3, allow_inf_nan=False),
+):
+    from fastapi import HTTPException
+    if max_period & (max_period - 1):
+        raise HTTPException(status_code=422, detail='max_period must be a power of two')
+    return detect_attracting_period(r, x0, transient, max_period, tolerance)
