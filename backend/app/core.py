@@ -10,3 +10,5 @@ from .math.cycles import (period_two_cycle, iterate_with_multiplier,
                           period_multiplier, detect_attracting_period,
                           period_doubling_threshold)
 from .math.bifurcation import bifurcation_data
+
+from .math.cobweb import cobweb_explorer, cobweb_segments

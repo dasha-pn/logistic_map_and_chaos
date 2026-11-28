@@ -21,10 +21,9 @@ def trajectory(r: float, x0: float, steps: int) -> list[float]:
     return result
 
 def cobweb(r: float, x0: float, steps: int) -> list[dict]:
-    orbit = trajectory(r, x0, steps)
-    segments = []
-    for i in range(steps):
-        x, y = orbit[i], orbit[i+1]
-        segments.append({'x1': x, 'y1': x, 'x2': x, 'y2': y})
-        segments.append({'x1': x, 'y1': y, 'x2': y, 'y2': y})
-    return segments
+    """Legacy API: geometry only, without iteration/type metadata."""
+    from .cobweb import cobweb_segments
+    return [
+        {key: segment[key] for key in ('x1', 'y1', 'x2', 'y2')}
+        for segment in cobweb_segments(r, x0, steps)
+    ]

@@ -12,3 +12,9 @@ class BifurcationParameters(BaseModel):
     x0: float = Field(default=0.271828, ge=0, le=1, allow_inf_nan=False)
     transient: int = Field(default=1000, ge=0, le=100_000)
     samples_per_r: int = Field(default=100, ge=1, le=1000)
+
+class CobwebExplorerParameters(BaseModel):
+    r: float = Field(default=3.2, ge=0, le=4, allow_inf_nan=False)
+    x0: float = Field(default=0.2, ge=0, le=1, allow_inf_nan=False)
+    steps: int = Field(default=30, ge=0, le=2000)
+    curve_points: int = Field(default=401, ge=2, le=2001)
