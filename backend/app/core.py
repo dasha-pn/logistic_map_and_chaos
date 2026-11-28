@@ -12,3 +12,5 @@ from .math.cycles import (period_two_cycle, iterate_with_multiplier,
 from .math.bifurcation import bifurcation_data
 
 from .math.cobweb import cobweb_explorer, cobweb_segments
+
+from .math.accuracy import transient_convergence, precision_divergence

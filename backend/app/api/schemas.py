@@ -18,3 +18,15 @@ class CobwebExplorerParameters(BaseModel):
     x0: float = Field(default=0.2, ge=0, le=1, allow_inf_nan=False)
     steps: int = Field(default=30, ge=0, le=2000)
     curve_points: int = Field(default=401, ge=2, le=2001)
+
+class TransientAccuracyParameters(BaseModel):
+    r: float = Field(default=3.2, ge=0, le=4, allow_inf_nan=False)
+    x0: float = Field(default=0.2, ge=0, le=1, allow_inf_nan=False)
+    period: int = Field(default=2)
+    transients: list[int] = Field(default_factory=lambda: [10, 30, 100, 300, 1000, 3000], min_length=1, max_length=30)
+
+class PrecisionAccuracyParameters(BaseModel):
+    r: float = Field(default=4.0, ge=0, le=4, allow_inf_nan=False)
+    x0: float = Field(default=0.2, ge=0, le=1, allow_inf_nan=False)
+    steps: int = Field(default=70, ge=1, le=300)
+    threshold: float = Field(default=0.01, gt=0, le=1, allow_inf_nan=False)

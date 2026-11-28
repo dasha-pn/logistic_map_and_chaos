@@ -1,10 +1,11 @@
 from fastapi import APIRouter, HTTPException, Query
-from .schemas import Parameters, BifurcationParameters, CobwebExplorerParameters
+from .schemas import Parameters, BifurcationParameters, CobwebExplorerParameters, TransientAccuracyParameters, PrecisionAccuracyParameters
 from ..math.logistic import trajectory, cobweb
 from ..math.stability import fixed_points
 from ..math.cycles import period_two_cycle, period_doubling_threshold, detect_attracting_period
 from ..math.bifurcation import bifurcation_data
 from ..math.cobweb import cobweb_explorer
+from ..math.accuracy import transient_convergence, precision_divergence
 
 router = APIRouter(prefix='/api/v1', tags=['Logistic Map - Part I'])
 
@@ -59,3 +60,17 @@ def get_bifurcation(params: BifurcationParameters):
 def get_cobweb_explorer(params: CobwebExplorerParameters):
     """Return chart-ready curve, diagonal, indexed iterate segments and orbit."""
     return cobweb_explorer(**params.model_dump())
+
+@router.post('/accuracy/transients')
+def get_transient_accuracy(params: TransientAccuracyParameters):
+    try:
+        return transient_convergence(**params.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+@router.post('/accuracy/precision')
+def get_precision_accuracy(params: PrecisionAccuracyParameters):
+    try:
+        return precision_divergence(**params.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
