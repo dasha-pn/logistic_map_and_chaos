@@ -1,0 +1,171 @@
+\documentclass[conference]{IEEEtran}
+% IEEE conference format, adapted for a Ukrainian-language mathematics report.
+% Overleaf: Menu / Settings -> Compiler -> XeLaTeX.
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{ukrainian}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Теорема}
+\newtheorem{proposition}[theorem]{Твердження}
+\newtheorem{remark}[theorem]{Зауваження}
+\newtheorem{definition}[theorem]{Означення}
+
+\begin{document}
+\title{From Stability to Chaos: Mathematical Analysis of the Logistic Map\\
+\large Part I: Fixed Points, Stability and Bifurcations}
+
+% Replace the placeholder with the appropriate student name and affiliation.
+\author{\IEEEauthorblockN{Participant 1}
+\IEEEauthorblockA{Ukrainian Catholic University\\
+Lviv, Ukraine}}
+\maketitle
+
+\begin{abstract}
+This paper investigates the discrete logistic map with an emphasis on its invariant state space, fixed points, and local stability. We derive elementary analytical results and establish the mathematical foundations for subsequent investigations of period-doubling bifurcations and numerical visualizations. In particular, we establish the nonlinear stability of the nonhyperbolic fixed points at r = 1 and r = 3, distinguishing one-sided stability on the invariant state space from stability on the real line. Higher-period cycles and bifurcations will be investigated in subsequent sections.
+\end{abstract}
+
+\begin{IEEEkeywords}
+logistic map, discrete dynamical systems, fixed points, local stability, bifurcations, population dynamics
+\end{IEEEkeywords}
+
+\section{Вступ}
+Детерміновані дискретні системи можуть демонструвати різні режими динаміки залежно від значення параметрів. Метою цієї частини проєкту є математичний аналіз логістичного відображення, зокрема визначення його нерухомих точок та умов їхньої стійкості. Надалі результати будуть використані для вивчення періодичних орбіт, біфуркацій та побудови чисельних візуалізацій.
+
+\section{Модель та постановка задачі}
+Розглянемо одновимірну дискретну динамічну систему
+\begin{equation}\label{eq:logistic}
+ x_{n+1}=f_r(x_n),\quad f_r(x)=rx(1-x),\quad n\geq0,
+\end{equation}
+де $x_n$ --- нормалізований розмір популяції, $r$ --- параметр росту, а $x_0$ --- початковий стан. Надалі розглядатимемо $r\in[0,4]$ та $x_0\in[0,1]$.
+
+На відміну від неперервного рівняння $\dot{x}=g(x)$, модель \eqref{eq:logistic} визначає послідовність станів, а не функцію неперервного часу. Орбітою точки $x_0$ називатимемо послідовність $x_0,f_r(x_0),f_r^2(x_0),\ldots$.
+
+\section{Інваріантність простору станів}
+\begin{proposition}\label{prop:invariant}
+Якщо $r\in[0,4]$, то $f_r([0,1])\subseteq[0,1]$. Тому для будь-якого $x_0\in[0,1]$ усі ітерації залишаються в $[0,1]$.
+\end{proposition}
+\begin{proof}
+Для $x\in[0,1]$ маємо $x(1-x)\geq0$. Крім того,
+\begin{equation}\label{eq:quadratic-bound}
+ x(1-x)=\frac14-\left(x-\frac12\right)^2\leq\frac14.
+\end{equation}
+Отже, при $0\leq r\leq4$ виконується $0\leq f_r(x)\leq r/4\leq1$. Індукція за $n$ доводить твердження для всієї орбіти.
+\end{proof}
+
+\section{Нерухомі точки}
+\begin{definition}
+Точка $x^*$ називається нерухомою точкою відображення $f_r$, якщо $f_r(x^*)=x^*$.
+\end{definition}
+\begin{proposition}\label{prop:fixed}
+Для $r>0$ алгебраїчні нерухомі точки дорівнюють
+\begin{equation}\label{eq:fixedpoints}
+ x_1^*=0,\qquad x_2^*=1-\frac1r.
+\end{equation}
+Друга нерухома точка належить $[0,1]$ тоді й лише тоді, коли $r\geq1$ (при $r=1$ обидва вирази задають точку $0$). При $r=0$ єдиною нерухомою точкою є $0$.
+\end{proposition}
+\begin{proof}
+З рівності $rx(1-x)=x$ отримуємо $x((r-1)-rx)=0$. Для $r>0$ це дає \eqref{eq:fixedpoints}. Нерівність $1-1/r\geq0$ еквівалентна $r\geq1$. При $r=0$ відображення тотожно нульове.
+\end{proof}
+
+\section{Локальна стійкість: перший аналіз}
+Для гладкого відображення $f$ поблизу нерухомої точки $x^*$ виконується розклад
+\begin{equation}\label{eq:linearization}
+ x_{n+1}-x^*=f'(x^*)(x_n-x^*)+O((x_n-x^*)^2).
+\end{equation}
+Якщо $|f'(x^*)|<1$, то нерухома точка локально асимптотично стійка; якщо $|f'(x^*)|>1$, то вона нестійка. Коли $|f'(x^*)|=1$, критерій не дає висновку.
+
+Для \eqref{eq:logistic} маємо $f'_r(x)=r(1-2x)$.
+\begin{proposition}\label{prop:stability}
+У діапазоні $r\in[0,4]$:
+\begin{enumerate}
+\item $x_1^*=0$ локально асимптотично стійка для $0\leq r<1$ і нестійка для $r>1$;
+\item $x_2^*=1-1/r$, коли належить $[0,1]$, локально асимптотично стійка для $1<r<3$ і нестійка для $r>3$;
+\item при $r=1$ та $r=3$ потрібен додатковий нелінійний аналіз.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Для нульової точки $f'_r(0)=r$. Для другої точки
+\begin{equation}\label{eq:nonzero-multiplier}
+ f'_r\left(1-\frac1r\right)=r\left(1-2+\frac2r\right)=2-r.
+\end{equation}
+Отже, $|2-r|<1$ тоді й лише тоді, коли $1<r<3$. При $r>3$ модуль похідної перевищує одиницю. Аналогічно для нульової точки $|r|<1$ при $0\leq r<1$.
+\end{proof}
+
+\begin{remark}
+Те, що критерій похідної не дає висновку, не означає нестійкості. При $r=1$ похідна в нульовій точці дорівнює $1$, а при $r=3$ похідна у точці $2/3$ дорівнює $-1$. Обидва випадки розглянуто нижче без опори лише на лінеаризацію.
+\end{remark}
+
+
+\section{Нелінійний аналіз граничних параметрів}
+\subsection{Випадок $r=1$: негiперболiчна нерухома точка}
+Для $r=1$ система набуває вигляду
+\begin{equation}\label{eq:r1}
+ x_{n+1}=x_n(1-x_n), \qquad x_n\in[0,1].
+\end{equation}
+Точка $x^*=0$ має мультиплікатор $f'_1(0)=1$, тому стандартний критерій похідної не застосовується.
+
+\begin{proposition}\label{prop:r1}
+У просторі станів $[0,1]$ нерухома точка $0$ для $r=1$ є асимптотично стійкою відносно $[0,1]$: для будь-якого $x_0\in[0,1]$ маємо $x_n\to0$. Якщо $0<x_0<1$, то додатково
+\begin{equation}\label{eq:r1bound}
+ 0<x_n\leq\frac{1}{n+1/x_0},\qquad n\geq0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+При $x_0=0$ траєкторія стала, а при $x_0=1$ уже $x_1=0$. Якщо $0<x_0<1$, то
+$0<x_{n+1}=x_n(1-x_n)<x_n$. Отже, $x_n$ монотонно спадає і має границю $L\geq0$. Перехід до границі у \eqref{eq:r1} дає $L=L(1-L)$, тобто $L=0$. Крім того,
+\begin{equation}\label{eq:reciprocal}
+ \frac{1}{x_{n+1}}-\frac{1}{x_n}=\frac{1}{1-x_n}\geq1.
+\end{equation}
+Підсумовуючи нерівності для $n$ кроків, одержуємо
+$1/x_n\geq 1/x_0+n$, звідки випливає \eqref{eq:r1bound}.
+Стійкість відносно $[0,1]$ також випливає з $0\leq x_n\leq x_0$: для кожного $\varepsilon>0$ достатньо взяти $\delta=\varepsilon$.
+\end{proof}
+\begin{remark}\label{rem:r1side}
+У повній фазовій прямій $\mathbb R$ точка $0$ при $r=1$ \emph{не є стійкою}: якщо $x_0<0$, то $x_{n+1}=x_n-x_n^2<x_n<0$ і модуль стану зростає. Це не суперечить твердженню~\ref{prop:r1}, оскільки фізична модель використовує інваріантний простір $[0,1]$. Оцінка \eqref{eq:r1bound} вказує на повільне, неекспоненційне зближення (порядку не швидше ніж вказана верхня межа $O(1/n)$).
+\end{remark}
+
+\subsection{Випадок $r=3$: мультиплікатор $-1$}
+Ненульова нерухома точка дорівнює $x^*=2/3$. Вводимо збурення $y_n=x_n-2/3$. Точна формула набуває вигляду
+\begin{equation}\label{eq:r3g}
+ y_{n+1}=g(y_n),\qquad g(y)=-y-3y^2.
+\end{equation}
+При одній ітерації лінійний доданок змінює знак, тому досліджуємо другу ітерацію:
+\begin{equation}\label{eq:r3second}
+ g^2(y)=y-18y^3-27y^4
+       =y\left(1-9y^2(2+3y)\right).
+\end{equation}
+\begin{proposition}\label{prop:r3}
+Для $r=3$ точка $x^*=2/3$ є локально асимптотично стійкою (у звичайному двосторонньому сенсі).
+\end{proposition}
+\begin{proof}
+Якщо $|y|\leq1/6$, то $2+3y\in[3/2,5/2]$ і
+\begin{equation}\label{eq:qbounds}
+ 0\leq 9y^2(2+3y)\leq\frac58<1.
+\end{equation}
+Тому $g^2(y)=q(y)y$, де $0<q(y)\leq1$ та $q(y)<1$ для $y\neq0$. Для достатньо малого початкового $y_0$ парні ітерації задовольняють $|y_{2n+2}|<|y_{2n}|$ і залишаються в $[-1/6,1/6]$. Їхня границя за модулем існує; із неперервності $g^2$ та відсутності ненульових нерухомих точок $g^2$ в цьому інтервалі випливає $y_{2n}\to0$. Оскільки $y_{2n+1}=g(y_{2n})$, непарні ітерації також прямують до нуля.
+Для стійкості: з неперервності $g$ у нулі для кожного $\varepsilon>0$ можна вибрати $\delta\leq1/6$ так, щоб $|y|<\delta$ спричиняло $|g(y)|<\varepsilon$ і $\delta<\varepsilon$. Тоді парні ітерації не виходять за $\delta$, а непарні залишаються в $\varepsilon$-околі.
+\end{proof}
+\begin{remark}
+Множник $g'(0)=-1$ є критичним, але кубічний член у $g^2(y)=y-18y^3+O(y^4)$ забезпечує локальне притягання. При $r=3$ ще немає стійкого двоциклу з двох різних точок; його поява для $r>3$ буде досліджена наступною.
+\end{remark}
+
+\subsection{Наслідки для програмної класифікації}
+На відміну від гіперболічних випадків, значення $|f'_r(x^*)|=1$ не можна автоматично позначати як ``нестійке''. Для відображення на $[0,1]$ при $r=1$ нульова точка є асимптотично стійкою відносно області станів; при $r=3$ точка $2/3$ є локально асимптотично стійкою. У програмній реалізації ці випадки позначено окремо від гіперболічно притягувальних точок.
+
+\section{Наступні етапи дослідження}
+\begin{enumerate}
+\item Цикли періоду два: розв'язування $f_r^2(x)=x$ та мультиплікатор циклу.
+\item Подвоєння періоду при $r=3$ та друга біфуркація при $r=1+\sqrt6$.
+\item Чисельний пошук циклів періодів $4$, $8$, $16$.
+\item Побудова cobweb-діаграм і біфуркаційного портрета з оцінками чисельних похибок.
+\end{enumerate}
+
+% References will be added when verified sources are selected.
+\end{document}
