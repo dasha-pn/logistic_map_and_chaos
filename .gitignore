@@ -12,3 +12,6 @@ backend/.pytest_cache/
 *.out
 *.toc
 *.synctex.gz
+
+# macOS
+.DS_Store
