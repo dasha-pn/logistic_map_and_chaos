@@ -2,8 +2,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .api.routes import router
+from .api.chaos_routes import router as chaos_router
 
-app = FastAPI(title='Logistic Map — Stability & Bifurcations API', version='1.0.0')
+app = FastAPI(
+    title="Logistic Map — Stability, Bifurcations & Chaos API",
+    version="1.0.0",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173',
@@ -13,3 +17,4 @@ app.add_middleware(
     allow_headers=['Content-Type'],
 )
 app.include_router(router)
+app.include_router(chaos_router)
