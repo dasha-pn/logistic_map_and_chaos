@@ -1,0 +1,5 @@
+x0,a,h,steps,r_eff,regime,escaped,overshoot_carrying_capacity,max_discretization_error,final_discretization_error,conjugation_max_discrepancy
+0.2,1.0,0.2,90,1.2,monotone_convergence,False,False,0.011460156436970848,4.9834952609018046e-08,5.551115123125783e-16
+0.2,1.0,1.5,12,2.5,damped_oscillations,False,True,0.08839582224386267,8.499650998250452e-05,2.220446049250313e-16
+0.2,1.0,2.2,8,3.2,period_2_cycle,False,True,0.21941402488994133,0.1573835816510547,4.440892098500626e-16
+0.2,1.0,2.9,6,3.9,chaotic_or_periodic_window_in_invariant_domain,False,True,0.8707309265611242,0.413589538643125,1.6653345369377348e-15

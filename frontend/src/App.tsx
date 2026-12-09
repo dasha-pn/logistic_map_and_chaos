@@ -22,7 +22,11 @@ import { BifurcationCanvas, CobwebChart, LineChart } from './components/Charts';
 import LyapunovExplorer from './LyapunovExplorer';
 import ButterflyExplorer from './ButterflyExplorer';
 import PredictabilityExplorer from './PredictabilityExplorer';
+import PopulationExplorer from './PopulationExplorer';
+import FeigenbaumExplorer from './FeigenbaumExplorer';
+import ChaosControlExplorer from './ChaosControlExplorer';
 import './style.css';
+
 type Tab =
   | 'overview'
   | 'bifurcation'
@@ -31,8 +35,13 @@ type Tab =
   | 'validation'
   | 'lyapunov'
   | 'butterfly'
-  | 'predictability';
+  | 'predictability'
+  | 'population'
+  | 'feigenbaum'
+  | 'control';
+
 const n = (x: number, d = 5) => (Number.isFinite(x) ? x.toFixed(d) : '—');
+
 function Slider({
   label,
   value,
@@ -73,6 +82,7 @@ function Slider({
     </label>
   );
 }
+
 function Notice({ text }: { text: string }) {
   return (
     <div className="notice">
@@ -81,6 +91,7 @@ function Notice({ text }: { text: string }) {
     </div>
   );
 }
+
 function RemoteStatus({
   loading,
   error,
@@ -100,6 +111,7 @@ function RemoteStatus({
     <span className="loading">Updating data…</span>
   ) : null;
 }
+
 const PANELS: {
   key: Tab;
   title: string;
@@ -149,7 +161,26 @@ const PANELS: {
     sub: 'Limits of prediction',
     icon: Activity,
   },
+  {
+    key: 'population',
+    title: 'Population & ODE',
+    sub: 'Continuous vs discrete',
+    icon: Layers3,
+  },
+  {
+    key: 'feigenbaum',
+    title: 'Feigenbaum Scaling',
+    sub: 'Period-doubling universality',
+    icon: GitBranch,
+  },
+  {
+    key: 'control',
+    title: 'Chaos Control',
+    sub: 'Feedback stabilization',
+    icon: Target,
+  },
 ];
+
 function Overview() {
   const [r, setR] = useState(3.2);
   const fixed = useRemote((s) => api.fixed(r, s), [r]);
@@ -256,9 +287,9 @@ function Overview() {
           </table>
         </div>
         <p className="muted">
-          When |f'(x*)| = 1, nonlinear analysis is required. At r = 3, x* = 2/3
-          remains locally attracting; the two-cycle is distinct only for r &gt;
-          3.
+          When |f'(x*)| = 1, nonlinear analysis is required. At r = 3, x*
+          = 2/3 remains locally attracting; the two-cycle is distinct only for r{' '}
+          {'>'} 3.
         </p>
       </section>
       <div className="callouts">
@@ -290,6 +321,7 @@ function Overview() {
     </>
   );
 }
+
 function Bifurcation() {
   const [rMin, setMin] = useState(2.5),
     [rMax, setMax] = useState(4),
@@ -468,6 +500,7 @@ function Bifurcation() {
     </>
   );
 }
+
 function Cobweb() {
   const [r, setR] = useState(3.2),
     [x0, setX0] = useState(0.2),
@@ -636,6 +669,7 @@ function Cobweb() {
     </>
   );
 }
+
 function Accuracy() {
   const [r, setR] = useState(4),
     [x0, setX0] = useState(0.2),
@@ -747,6 +781,7 @@ function Accuracy() {
     </>
   );
 }
+
 function Validation() {
   const report = useRemote((signal) => api.validation(signal), []);
   return (
@@ -760,7 +795,7 @@ function Validation() {
             independently detected stable periods.
           </p>
         </div>
-        <div className="header-pill">Step 10 · final validation</div>
+        <div className="header-pill">Reproducible validation</div>
       </header>
       <RemoteStatus loading={report.loading} error={report.error} />
       {report.data && (
@@ -865,6 +900,7 @@ function Validation() {
     </>
   );
 }
+
 export default function App() {
   const [tab, setTab] = useState<Tab>('overview');
   const [health, setHealth] = useState<'online' | 'offline' | 'checking'>(
@@ -889,7 +925,7 @@ export default function App() {
             <small>MATHEMATICAL EXPLORER</small>
           </div>
         </div>
-        <p className="nav-label">PART I · STABILITY</p>
+        <p className="nav-label">DYNAMICAL SYSTEMS</p>
         <nav>
           {PANELS.map((p) => {
             const Icon = p.icon;
@@ -940,7 +976,7 @@ export default function App() {
                   ? 'Backend offline'
                   : 'Checking backend'}
             </span>
-            <span className="avatar">P1</span>
+            <span className="avatar">LM</span>
           </div>
         </div>
         <div className="content">
@@ -958,11 +994,17 @@ export default function App() {
             <ButterflyExplorer />
           ) : tab === 'predictability' ? (
             <PredictabilityExplorer />
+          ) : tab === 'population' ? (
+            <PopulationExplorer />
+          ) : tab === 'feigenbaum' ? (
+            <FeigenbaumExplorer />
+          ) : tab === 'control' ? (
+            <ChaosControlExplorer />
           ) : (
             <Validation />
           )}
           <footer>
-            <span>Stability & Bifurcations · Part I</span>
+            <span>Logistic Map · Stability, Bifurcations & Chaos</span>
             <span>
               <CheckCircle2 size={14} /> Based on Python numerical models
             </span>
