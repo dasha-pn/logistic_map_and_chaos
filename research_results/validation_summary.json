@@ -20,15 +20,15 @@
     },
     {
       "period_losing_stability": 8,
-      "r": 3.564407266095431,
+      "r": 3.5644072660954316,
       "method": "numerical",
-      "residual": 6.061817714453355e-14
+      "residual": 3.907985046680551e-14
     },
     {
       "period_losing_stability": 16,
-      "r": 3.5687594195438246,
+      "r": 3.568759419543825,
       "method": "numerical",
-      "residual": 5.325739849126876e-13
+      "residual": 4.835021272242557e-13
     }
   ],
   "regimes": [
